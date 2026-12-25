@@ -621,6 +621,7 @@ footer {
 }
 
 footer p { text-align: center; margin: 0; opacity: 0.75; }
+.footer-admin { font-size: 11px; letter-spacing: 0.04em; }
 .footer-links { display: flex; justify-content: flex-end; gap: 24px; }
 
 @media (max-width: 900px) {
