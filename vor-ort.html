@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#192e28" />
+    <title>Vor Ort - SommerTours2027</title>
+    <link rel="manifest" href="portal.webmanifest" />
+    <link rel="icon" href="assets/portal-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20261225" />
+    <link rel="stylesheet" href="portal.css" />
+  </head>
+  <body class="portal">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span>SommerTours2027</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Menü öffnen</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Hauptnavigation">
+        <a href="index.html#reise">Die Reise</a>
+        <a href="index.html#unterkunft">Anreise & Unterkunft</a>
+        <a href="index.html#galerie">Galerie</a>
+        <a href="index.html#spenden">Unterstützen</a>
+        <a href="vor-ort.html" aria-current="page">Vor Ort</a>
+        <a class="nav-contact" href="index.html#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="portal-main">
+      <p id="meldung" class="meldung" role="status" hidden></p>
+
+      <section id="login" hidden>
+        <p class="eyebrow">Für alle, die mitfahren</p>
+        <h1>Vor Ort</h1>
+        <p>Hier meldest du dich in Medulin für die Einkaufsfahrten am Morgen an. Melde dich mit deinem Namen und dem Code an, den du vom Team bekommen hast.</p>
+        <form id="login-form" class="karte formular">
+          <label><span>Dein Name</span><input name="name" autocomplete="username" required maxlength="80" /></label>
+          <label><span>Dein Code</span><input name="code" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345" required maxlength="20" /></label>
+          <button class="button button-primary" type="submit">Einloggen</button>
+        </form>
+      </section>
+
+      <section id="app" hidden>
+        <div class="app-kopf">
+          <p id="hallo" class="eyebrow"></p>
+          <button id="logout" class="link-button" type="button" hidden>Ausloggen</button>
+        </div>
+        <h1>Vor Ort</h1>
+        <h2>Einkaufsfahrten</h2>
+        <div id="voll"></div>
+        <div id="fahrten"></div>
+
+        <div id="admin" hidden>
+          <form id="fahrt-form" class="karte formular">
+            <h2 id="fahrt-titel">Neue Fahrt</h2>
+            <label><span>Titel</span><input name="titel" value="Einkaufen am Morgen" required minlength="2" maxlength="100" /></label>
+            <label><span>Abfahrt</span><input name="abfahrt" type="datetime-local" required /></label>
+            <label><span>Anmeldeschluss</span><input name="anmeldeschluss" type="datetime-local" required /></label>
+            <label><span>Treffpunkt</span><input name="treffpunkt" maxlength="200" /></label>
+            <label><span>Plätze für Jugendliche</span><input name="plaetze" type="number" min="1" max="100" value="7" required /></label>
+            <div class="aktionen">
+              <button class="button button-primary" type="submit">Speichern</button>
+              <button id="fahrt-abbrechen" class="link-button" type="button" hidden>Abbrechen</button>
+            </div>
+          </form>
+
+          <h2>Jugendliche</h2>
+          <div id="codes" class="karte" hidden></div>
+          <form id="personen-form" class="karte formular">
+            <label><span>Neue Namen, einer pro Zeile</span><textarea name="namen" rows="4" required></textarea></label>
+            <button class="button button-primary" type="submit">Anlegen und Codes erstellen</button>
+          </form>
+          <ul id="personen" class="liste karte"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="portal-config.js"></script>
+    <script src="portal.js"></script>
+  </body>
+</html>

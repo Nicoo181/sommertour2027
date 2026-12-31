@@ -1,0 +1,10 @@
+{
+  "name": "SommerTours2027 Vor Ort",
+  "short_name": "SommerTour",
+  "lang": "de",
+  "start_url": "vor-ort.html",
+  "display": "standalone",
+  "background_color": "#fbf7ee",
+  "theme_color": "#192e28",
+  "icons": [{ "src": "assets/portal-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
